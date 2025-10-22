@@ -166,7 +166,7 @@ export default function Admin() {
                   </div>
                   <div className="space-y-4">
                     <Label>Trust Indicators</Label>
-                    {form.watch("hero.trustIndicators").map((_, index) => (
+                    {(form.watch("hero.trustIndicators") || []).map((_, index) => (
                       <div key={index} className="flex gap-4">
                         <Input
                           {...form.register(`hero.trustIndicators.${index}.text`)}
@@ -182,7 +182,7 @@ export default function Admin() {
 
             <TabsContent value="services">
               <div className="space-y-6">
-                {form.watch("services").map((_, index) => (
+                {(form.watch("services") || []).map((_, index) => (
                   <Card key={index} className="p-8">
                     <h3 className="text-lg font-semibold mb-4">Service {index + 1}</h3>
                     <div className="space-y-4">
@@ -204,7 +204,7 @@ export default function Admin() {
                       <div className="space-y-2">
                         <Label>Features (comma-separated)</Label>
                         <Input
-                          value={form.watch(`services.${index}.features`).join(", ")}
+                          value={(form.watch(`services.${index}.features`) || []).join(", ")}
                           onChange={(e) => {
                             const features = e.target.value.split(",").map(f => f.trim());
                             form.setValue(`services.${index}.features`, features);
@@ -220,7 +220,7 @@ export default function Admin() {
 
             <TabsContent value="stats">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {form.watch("stats").map((_, index) => (
+                {(form.watch("stats") || []).map((_, index) => (
                   <Card key={index} className="p-6">
                     <h3 className="text-lg font-semibold mb-4">Statistic {index + 1}</h3>
                     <div className="space-y-4">
@@ -253,7 +253,7 @@ export default function Admin() {
 
             <TabsContent value="testimonials">
               <div className="space-y-6">
-                {form.watch("testimonials").map((_, index) => (
+                {(form.watch("testimonials") || []).map((_, index) => (
                   <Card key={index} className="p-8">
                     <h3 className="text-lg font-semibold mb-4">Testimonial {index + 1}</h3>
                     <div className="space-y-4">
@@ -330,7 +330,7 @@ export default function Admin() {
                   <div>
                     <h3 className="font-semibold mb-3">Business Hours</h3>
                     <div className="space-y-3">
-                      {form.watch("contact.businessHours").map((_, index) => (
+                      {(form.watch("contact.businessHours") || []).map((_, index) => (
                         <Input
                           key={index}
                           {...form.register(`contact.businessHours.${index}`)}
