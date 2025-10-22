@@ -25,7 +25,6 @@ export default function Contact() {
       title: "Call Us",
       details: [
         content.contact.phone.primary,
-        content.contact.phone.secondary,
         content.contact.phone.hours,
       ],
     },
@@ -34,7 +33,6 @@ export default function Contact() {
       title: "Email Us",
       details: [
         content.contact.email.primary,
-        content.contact.email.secondary,
         content.contact.email.note,
       ],
     },
