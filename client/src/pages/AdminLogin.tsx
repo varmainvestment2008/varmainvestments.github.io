@@ -16,15 +16,27 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Simple password - can be changed by editing this file
-  const ADMIN_PASSWORD = "varma2025";
+  // Password is stored as SHA-256 hash for security
+  // Current password: varma2025
+  // To change: run `node generate-password-hash.js yourNewPassword` in terminal
+  const ADMIN_PASSWORD_HASH = "951df61d6ba3e4b6b845d741e29e8ec1318b79c5d9597eb011114beea454b11d";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const hashPassword = async (password: string): Promise<string> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
+    const passwordHash = await hashPassword(password);
+    
     setTimeout(() => {
-      if (password === ADMIN_PASSWORD) {
+      if (passwordHash === ADMIN_PASSWORD_HASH) {
         localStorage.setItem("adminAuth", "true");
         onLogin();
         toast({
@@ -88,10 +100,10 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
 
             <div className="mt-6 p-4 bg-muted rounded-lg">
               <p className="text-sm text-muted-foreground">
-                <strong>Default Password:</strong> varma2025
+                <strong>Current Password:</strong> varma2025
               </p>
               <p className="text-xs text-muted-foreground mt-2">
-                To change the password, edit the <code className="bg-background px-1 py-0.5 rounded">client/src/pages/AdminLogin.tsx</code> file.
+                To change: Run <code className="bg-background px-1 py-0.5 rounded">node generate-password-hash.js yourNewPassword</code> in the Shell, then update the hash in <code className="bg-background px-1 py-0.5 rounded">AdminLogin.tsx</code>
               </p>
             </div>
           </form>
