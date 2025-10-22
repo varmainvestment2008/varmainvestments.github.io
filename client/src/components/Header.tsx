@@ -32,17 +32,6 @@ export default function Header() {
               Services
             </a>
             <a 
-              href="#testimonials" 
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("testimonials")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              data-testid="link-testimonials"
-            >
-              Testimonials
-            </a>
-            <a 
               href="#contact" 
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               onClick={(e) => {
