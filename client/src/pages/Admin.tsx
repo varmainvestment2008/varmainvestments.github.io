@@ -22,28 +22,10 @@ export default function Admin() {
   const [activeTab, setActiveTab] = useState("hero");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  useEffect(() => {
-    const authStatus = localStorage.getItem("adminAuth");
-    if (authStatus === "true") {
-      setIsAuthenticated(true);
-    }
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("adminAuth");
-    setIsAuthenticated(false);
-    toast({
-      title: "Logged Out",
-      description: "You have been logged out successfully.",
-    });
-  };
-
-  if (!isAuthenticated) {
-    return <AdminLogin onLogin={() => setIsAuthenticated(true)} />;
-  }
-
+  // All hooks must be called before any conditional returns
   const { data: content, isLoading } = useQuery<Content>({
     queryKey: ["/api/content"],
+    enabled: isAuthenticated, // Only fetch when authenticated
   });
 
   const form = useForm<Content>({
@@ -71,9 +53,30 @@ export default function Admin() {
     },
   });
 
+  useEffect(() => {
+    const authStatus = localStorage.getItem("adminAuth");
+    if (authStatus === "true") {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("adminAuth");
+    setIsAuthenticated(false);
+    toast({
+      title: "Logged Out",
+      description: "You have been logged out successfully.",
+    });
+  };
+
   const onSubmit = (data: Content) => {
     updateMutation.mutate(data);
   };
+
+  // Conditional return AFTER all hooks
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={() => setIsAuthenticated(true)} />;
+  }
 
   if (isLoading || !content) {
     return (
