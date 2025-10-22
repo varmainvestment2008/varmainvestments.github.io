@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,15 +10,37 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
-import { Save, ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { Save, ArrowLeft, LogOut } from "lucide-react";
 import { Link } from "wouter";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Content } from "@shared/schema";
 import { contentSchema } from "@shared/schema";
+import AdminLogin from "./AdminLogin";
 
 export default function Admin() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("hero");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const authStatus = localStorage.getItem("adminAuth");
+    if (authStatus === "true") {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("adminAuth");
+    setIsAuthenticated(false);
+    toast({
+      title: "Logged Out",
+      description: "You have been logged out successfully.",
+    });
+  };
+
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={() => setIsAuthenticated(true)} />;
+  }
 
   const { data: content, isLoading } = useQuery<Content>({
     queryKey: ["/api/content"],
@@ -76,14 +98,24 @@ export default function Admin() {
               <Separator orientation="vertical" className="h-6" />
               <h1 className="text-2xl font-bold">Content Manager</h1>
             </div>
-            <Button 
-              onClick={form.handleSubmit(onSubmit)}
-              disabled={updateMutation.isPending}
-              data-testid="button-save-changes"
-            >
-              <Save className="h-4 w-4 mr-2" />
-              {updateMutation.isPending ? "Saving..." : "Save All Changes"}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="ghost"
+                onClick={handleLogout}
+                data-testid="button-logout"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
+              <Button 
+                onClick={form.handleSubmit(onSubmit)}
+                disabled={updateMutation.isPending}
+                data-testid="button-save-changes"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                {updateMutation.isPending ? "Saving..." : "Save All Changes"}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
