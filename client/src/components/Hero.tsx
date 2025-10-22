@@ -15,8 +15,8 @@ export default function Hero() {
     queryKey: ["/api/content"],
   });
 
-  const scrollToConsultation = () => {
-    document.getElementById("consultation")?.scrollIntoView({ behavior: "smooth" });
+  const openWhatsAppChat = () => {
+    window.open("https://wa.me/919403034505", "_blank");
   };
 
   const scrollToServices = () => {
@@ -50,7 +50,7 @@ export default function Hero() {
               size="lg" 
               variant="outline"
               className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 border-primary-foreground text-base font-semibold"
-              onClick={scrollToConsultation}
+              onClick={openWhatsAppChat}
               data-testid="button-free-consultation"
             >
               Schedule Free Consultation
