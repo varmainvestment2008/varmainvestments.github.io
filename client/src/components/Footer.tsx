@@ -1,6 +1,7 @@
 import { Separator } from "@/components/ui/separator";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import type { Content } from "@shared/schema";
 
 export default function Footer() {
@@ -77,15 +78,15 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60">
           <p>{content.footer.copyright}</p>
           <div className="flex gap-6">
-            <a href="#" className="hover-elevate transition-colors" data-testid="link-privacy">
+            <Link href="/privacy-policy" className="hover-elevate transition-colors" data-testid="link-privacy">
               Privacy Policy
-            </a>
-            <a href="#" className="hover-elevate transition-colors" data-testid="link-terms">
+            </Link>
+            <Link href="/terms-of-service" className="hover-elevate transition-colors" data-testid="link-terms">
               Terms of Service
-            </a>
-            <a href="#" className="hover-elevate transition-colors" data-testid="link-disclaimer">
+            </Link>
+            <Link href="/disclaimer" className="hover-elevate transition-colors" data-testid="link-disclaimer">
               Disclaimer
-            </a>
+            </Link>
           </div>
         </div>
       </div>
