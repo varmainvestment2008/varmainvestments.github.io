@@ -4,7 +4,6 @@
     "subtitle": "Building Wealth Through Smart Investment",
     "description": "Expert investment services in Rahata, specializing in shares, mutual funds, and bonds. Let us help you achieve your financial goals.",
     "trustIndicators": [
-      { "text": "SEBI Registered", "icon": "shield" },
       { "text": "20+ Years Experience", "icon": "trending-up" },
       { "text": "5000+ Happy Clients", "icon": "users" }
     ]
@@ -73,9 +72,9 @@
   ],
   "contact": {
     "address": {
-      "line1": "Varma Investments",
-      "line2": "Main Road, Rahata",
-      "line3": "Maharashtra, India"
+      "line1": "Varma Investments, Shop Number 5",
+      "line2": "Radhakrishna Vikhe Patil Complex, Chitali Road Rahata",
+      "line3": "Dist- Ahilyanagar, Pin- 423107"
     },
     "phone": {
       "primary": "+91 9403034505",
@@ -83,8 +82,8 @@
       "hours": "Mon-Sat: 9:00 AM - 6:00 PM"
     },
     "email": {
-      "primary": "info@varmainvestments.com",
-      "secondary": "support@varmainvestments.com",
+      "primary": "varmainvestment2008@gmail.com",
+      "secondary": "varmainvestment2008@gmail.com",
       "note": "Quick response guaranteed"
     },
     "businessHours": [
@@ -96,7 +95,7 @@
   "footer": {
     "companyName": "Varma Investments",
     "tagline": "Your trusted partner for wealth creation through smart investments in shares, mutual funds, and bonds.",
-    "registration": "SEBI Registered Investment Advisor",
+    "registration": "Registered Investment Advisor",
     "copyright": "© 2025 Varma Investments. All rights reserved."
   }
 }
