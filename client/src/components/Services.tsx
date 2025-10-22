@@ -1,28 +1,21 @@
 import { Card } from "@/components/ui/card";
 import { TrendingUp, PieChart, Shield } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { Content } from "@shared/schema";
 
-const services = [
-  {
-    icon: TrendingUp,
-    title: "Shares",
-    description: "Invest in carefully selected stocks with our expert guidance. We analyze market trends and company fundamentals to help you build a profitable equity portfolio.",
-    features: ["Market Analysis", "Portfolio Diversification", "Risk Management", "Regular Updates"]
-  },
-  {
-    icon: PieChart,
-    title: "Mutual Funds",
-    description: "Access professionally managed mutual funds suited to your risk profile and investment goals. From equity to debt funds, we help you choose the right mix.",
-    features: ["Goal-Based Planning", "SIP Investments", "Fund Selection", "Performance Tracking"]
-  },
-  {
-    icon: Shield,
-    title: "Bonds",
-    description: "Secure your investments with government and corporate bonds. Get stable returns with lower risk, perfect for conservative investors and retirement planning.",
-    features: ["Fixed Income", "Low Risk Options", "Tax Benefits", "Liquidity Solutions"]
-  }
-];
+const iconMap = {
+  "trending-up": TrendingUp,
+  "pie-chart": PieChart,
+  "shield": Shield,
+};
 
 export default function Services() {
+  const { data: content } = useQuery<Content>({
+    queryKey: ["/api/content"],
+  });
+
+  if (!content) return null;
+
   return (
     <section id="services" className="py-16 md:py-24 lg:py-32 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,31 +29,34 @@ export default function Services() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <Card 
-              key={index} 
-              className="p-8 hover-elevate transition-all duration-300"
-              data-testid={`card-service-${index}`}
-            >
-              <div className="bg-primary/10 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
-                <service.icon className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-2xl font-semibold text-foreground mb-3" data-testid={`text-service-title-${index}`}>
-                {service.title}
-              </h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {service.description}
-              </p>
-              <ul className="space-y-2">
-                {service.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-sm text-foreground">
-                    <div className="h-1.5 w-1.5 rounded-full bg-ring" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
+          {content.services.map((service, index) => {
+            const IconComponent = iconMap[service.icon as keyof typeof iconMap] || TrendingUp;
+            return (
+              <Card 
+                key={index} 
+                className="p-8 hover-elevate transition-all duration-300"
+                data-testid={`card-service-${index}`}
+              >
+                <div className="bg-primary/10 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                  <IconComponent className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-semibold text-foreground mb-3" data-testid={`text-service-title-${index}`}>
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  {service.description}
+                </p>
+                <ul className="space-y-2">
+                  {service.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center gap-2 text-sm text-foreground">
+                      <div className="h-1.5 w-1.5 rounded-full bg-ring" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

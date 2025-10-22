@@ -1,30 +1,50 @@
 import { Card } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-
-const contactInfo = [
-  {
-    icon: MapPin,
-    title: "Visit Us",
-    details: ["Varma Investments", "Main Road, Rahata", "Maharashtra, India"],
-  },
-  {
-    icon: Phone,
-    title: "Call Us",
-    details: ["+91 98765 43210", "+91 98765 43211", "Mon-Sat: 9:00 AM - 6:00 PM"],
-  },
-  {
-    icon: Mail,
-    title: "Email Us",
-    details: ["info@varmainvestments.com", "support@varmainvestments.com", "Quick response guaranteed"],
-  },
-  {
-    icon: Clock,
-    title: "Business Hours",
-    details: ["Monday - Friday: 9:00 AM - 6:00 PM", "Saturday: 9:00 AM - 2:00 PM", "Sunday: Closed"],
-  },
-];
+import { useQuery } from "@tanstack/react-query";
+import type { Content } from "@shared/schema";
 
 export default function Contact() {
+  const { data: content } = useQuery<Content>({
+    queryKey: ["/api/content"],
+  });
+
+  if (!content) return null;
+
+  const contactInfo = [
+    {
+      icon: MapPin,
+      title: "Visit Us",
+      details: [
+        content.contact.address.line1,
+        content.contact.address.line2,
+        content.contact.address.line3,
+      ],
+    },
+    {
+      icon: Phone,
+      title: "Call Us",
+      details: [
+        content.contact.phone.primary,
+        content.contact.phone.secondary,
+        content.contact.phone.hours,
+      ],
+    },
+    {
+      icon: Mail,
+      title: "Email Us",
+      details: [
+        content.contact.email.primary,
+        content.contact.email.secondary,
+        content.contact.email.note,
+      ],
+    },
+    {
+      icon: Clock,
+      title: "Business Hours",
+      details: content.contact.businessHours,
+    },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

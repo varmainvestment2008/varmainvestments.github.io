@@ -1,8 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, TrendingUp, Users } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { Content } from "@shared/schema";
 import heroImage from "@assets/generated_images/Financial_investment_hero_background_8a7433eb.png";
 
+const iconMap = {
+  "shield": Shield,
+  "trending-up": TrendingUp,
+  "users": Users,
+};
+
 export default function Hero() {
+  const { data: content } = useQuery<Content>({
+    queryKey: ["/api/content"],
+  });
+
   const scrollToConsultation = () => {
     document.getElementById("consultation")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -10,6 +22,8 @@ export default function Hero() {
   const scrollToServices = () => {
     document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  if (!content) return null;
 
   return (
     <section className="relative min-h-[600px] lg:min-h-[700px] flex items-center overflow-hidden">
@@ -22,13 +36,13 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
         <div className="max-w-3xl">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6" data-testid="text-hero-title">
-            Varma Investments
+            {content.hero.title}
           </h1>
           <p className="text-xl sm:text-2xl text-primary-foreground/90 mb-4 font-medium">
-            Building Wealth Through Smart Investment
+            {content.hero.subtitle}
           </p>
           <p className="text-lg text-primary-foreground/80 mb-8">
-            Expert investment services in Rahata, specializing in shares, mutual funds, and bonds. Let us help you achieve your financial goals.
+            {content.hero.description}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -54,18 +68,15 @@ export default function Hero() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-primary-foreground/20">
-            <div className="flex items-center gap-3 text-primary-foreground" data-testid="trust-indicator-sebi">
-              <Shield className="h-6 w-6 text-ring" />
-              <span className="text-sm font-medium">SEBI Registered</span>
-            </div>
-            <div className="flex items-center gap-3 text-primary-foreground" data-testid="trust-indicator-experience">
-              <TrendingUp className="h-6 w-6 text-ring" />
-              <span className="text-sm font-medium">20+ Years Experience</span>
-            </div>
-            <div className="flex items-center gap-3 text-primary-foreground" data-testid="trust-indicator-clients">
-              <Users className="h-6 w-6 text-ring" />
-              <span className="text-sm font-medium">5000+ Happy Clients</span>
-            </div>
+            {content.hero.trustIndicators.map((indicator, index) => {
+              const IconComponent = iconMap[indicator.icon as keyof typeof iconMap] || Shield;
+              return (
+                <div key={index} className="flex items-center gap-3 text-primary-foreground" data-testid={`trust-indicator-${index}`}>
+                  <IconComponent className="h-6 w-6 text-ring" />
+                  <span className="text-sm font-medium">{indicator.text}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,7 +1,15 @@
 import { Separator } from "@/components/ui/separator";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { Content } from "@shared/schema";
 
 export default function Footer() {
+  const { data: content } = useQuery<Content>({
+    queryKey: ["/api/content"],
+  });
+
+  if (!content) return null;
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -9,13 +17,13 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Building2 className="h-6 w-6 text-ring" />
-              <h3 className="text-xl font-bold">Varma Investments</h3>
+              <h3 className="text-xl font-bold">{content.footer.companyName}</h3>
             </div>
             <p className="text-primary-foreground/80 mb-4">
-              Your trusted partner for wealth creation through smart investments in shares, mutual funds, and bonds.
+              {content.footer.tagline}
             </p>
             <p className="text-sm text-primary-foreground/60">
-              SEBI Registered Investment Advisor
+              {content.footer.registration}
             </p>
           </div>
 
@@ -50,15 +58,15 @@ export default function Footer() {
             <ul className="space-y-3 text-primary-foreground/80 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 shrink-0 mt-0.5 text-ring" />
-                <span>Main Road, Rahata, Maharashtra, India</span>
+                <span>{content.contact.address.line1}, {content.contact.address.line2}, {content.contact.address.line3}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-5 w-5 shrink-0 text-ring" />
-                <span>+91 98765 43210</span>
+                <span>{content.contact.phone.primary}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-5 w-5 shrink-0 text-ring" />
-                <span>info@varmainvestments.com</span>
+                <span>{content.contact.email.primary}</span>
               </li>
             </ul>
           </div>
@@ -67,7 +75,7 @@ export default function Footer() {
         <Separator className="my-8 bg-primary-foreground/20" />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60">
-          <p>© 2025 Varma Investments. All rights reserved.</p>
+          <p>{content.footer.copyright}</p>
           <div className="flex gap-6">
             <a href="#" className="hover-elevate transition-colors" data-testid="link-privacy">
               Privacy Policy
